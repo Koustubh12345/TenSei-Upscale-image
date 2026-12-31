@@ -20,33 +20,6 @@ TenSei Upscale is a native Android application that increases image resolution a
 
 The interface is built around a single workflow: choose a photo, tap **Enhance**, compare the result, and save or share it.
 
-## Screenshots
-
-<table>
-  <tr>
-    <td align="center" width="25%"><img src="Images/screenshots/01-home.jpg" alt="TenSei Upscale home screen" width="100%"></td>
-    <td align="center" width="25%"><img src="Images/screenshots/02-photo-selected.jpg" alt="Photo selected for enhancement" width="100%"></td>
-    <td align="center" width="25%"><img src="Images/screenshots/03-enhancing.jpg" alt="Enhancement in progress" width="100%"></td>
-    <td align="center" width="25%"><img src="Images/screenshots/04-before-after.jpg" alt="Before and after comparison" width="100%"></td>
-  </tr>
-  <tr>
-    <td align="center"><strong>Home</strong></td>
-    <td align="center"><strong>Photo selected</strong></td>
-    <td align="center"><strong>Enhancing</strong></td>
-    <td align="center"><strong>Before / After</strong></td>
-  </tr>
-  <tr>
-    <td align="center" width="25%"><img src="Images/screenshots/05-zoom-compare.jpg" alt="Zoomed before and after comparison" width="100%"></td>
-    <td align="center" width="25%"><img src="Images/screenshots/07-history.jpg" alt="Enhancement history" width="100%"></td>
-    <td align="center" width="25%"><img src="Images/screenshots/08-settings.jpg" alt="Application settings" width="100%"></td>
-  </tr>
-  <tr>
-    <td align="center"><strong>Zoom compare</strong></td>
-    <td align="center"><strong>History</strong></td>
-    <td align="center"><strong>Settings</strong></td>
-  </tr>
-</table>
-
 ## Features
 
 | Feature | Description |
