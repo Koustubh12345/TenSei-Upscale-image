@@ -37,13 +37,11 @@ The interface is built around a single workflow: choose a photo, tap **Enhance**
   </tr>
   <tr>
     <td align="center" width="25%"><img src="Images/screenshots/05-zoom-compare.jpg" alt="Zoomed before and after comparison" width="100%"></td>
-    <td align="center" width="25%"><img src="Images/screenshots/06-sample-result.jpg" alt="Enhanced sample result" width="100%"></td>
     <td align="center" width="25%"><img src="Images/screenshots/07-history.jpg" alt="Enhancement history" width="100%"></td>
     <td align="center" width="25%"><img src="Images/screenshots/08-settings.jpg" alt="Application settings" width="100%"></td>
   </tr>
   <tr>
     <td align="center"><strong>Zoom compare</strong></td>
-    <td align="center"><strong>Sample result</strong></td>
     <td align="center"><strong>History</strong></td>
     <td align="center"><strong>Settings</strong></td>
   </tr>
