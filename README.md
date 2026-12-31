@@ -12,6 +12,14 @@
     <img src="https://img.shields.io/badge/Android-7.0%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android 7.0 and above">
     <img src="https://img.shields.io/badge/License-Custom-555555?style=for-the-badge" alt="Custom license">
   </p>
+
+  <p>
+    <a href="https://github.com/Koustubh12345/TenSei-Upscale-image/releases/latest"><b>Download</b></a> &nbsp;·&nbsp;
+    <a href="#features">Features</a> &nbsp;·&nbsp;
+    <a href="#how-it-works">How it works</a> &nbsp;·&nbsp;
+    <a href="#building-from-source">Build</a> &nbsp;·&nbsp;
+    <a href="#license">License</a>
+  </p>
 </div>
 
 ## Overview
