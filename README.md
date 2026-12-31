@@ -1,75 +1,168 @@
 <div align="center">
-  <img src="Images/banner.png" alt="TenSei Upscale Banner">
+  <img src="Images/banner.png" alt="TenSei Upscale" width="100%">
 
-  <h1>✨ TenSei Upscale ✨</h1>
-  <p><strong>A sleek, intuitive Android application for upscaling and enhancing image quality locally on your device.</strong></p>
+  <h1>TenSei Upscale</h1>
 
-  <a href="https://github.com/Koustubh12345/TenSei-Upscale-image/releases"><img src="https://img.shields.io/badge/Download-APK%20Release-blue?style=for-the-badge&logo=android" alt="Download APK" /></a>
-  <img src="https://img.shields.io/badge/Platform-Android-green?style=for-the-badge&logo=android" alt="Platform" />
-  <img src="https://img.shields.io/badge/License-Custom-red?style=for-the-badge" alt="License" />
+  <p><strong>On-device AI image upscaling for Android.</strong><br>
+  Enhance resolution, colour and detail locally - no account, no upload, no cloud processing.</p>
+
+  <p>
+    <a href="https://github.com/Koustubh12345/TenSei-Upscale-image/releases/latest"><img src="https://img.shields.io/badge/Download-Latest%20APK-111111?style=for-the-badge&logo=android&logoColor=white" alt="Download latest APK"></a>
+    <img src="https://img.shields.io/badge/Version-4.0-FF5A2D?style=for-the-badge" alt="Version 4.0">
+    <img src="https://img.shields.io/badge/Android-7.0%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android 7.0 and above">
+    <img src="https://img.shields.io/badge/License-Custom-555555?style=for-the-badge" alt="Custom license">
+  </p>
 </div>
 
-<br>
+## Overview
 
-## 📱 Screenshots
+TenSei Upscale is a native Android application that increases image resolution and improves overall image quality directly on the phone. It uses **TenSeiNet**, a compact 2x upscaling model trained for this project and executed locally with ONNX Runtime. Small images can be enhanced up to 4x, while output size and colour correction are selected automatically for each photo.
 
-<div align="center">
-  <table>
-    <tr>
-      <td align="center"><img src="Images/screenshot1.jpg" alt="Home Screen" width="220" /></td>
-      <td align="center"><img src="Images/screenshot2.jpg" alt="Before and After" width="220" /></td>
-      <td align="center"><img src="Images/screenshot3.jpg" alt="Save to Gallery" width="220" /></td>
-    </tr>
-    <tr>
-      <td align="center"><b>Home Screen</b></td>
-      <td align="center"><b>Before / After</b></td>
-      <td align="center"><b>Save to Gallery</b></td>
-    </tr>
-  </table>
-</div>
+The interface is built around a single workflow: choose a photo, tap **Enhance**, compare the result, and save or share it.
 
-## 🌟 Key Features
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center" width="25%"><img src="Images/screenshots/01-home.jpg" alt="TenSei Upscale home screen" width="100%"></td>
+    <td align="center" width="25%"><img src="Images/screenshots/02-photo-selected.jpg" alt="Photo selected for enhancement" width="100%"></td>
+    <td align="center" width="25%"><img src="Images/screenshots/03-enhancing.jpg" alt="Enhancement in progress" width="100%"></td>
+    <td align="center" width="25%"><img src="Images/screenshots/04-before-after.jpg" alt="Before and after comparison" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>Home</strong></td>
+    <td align="center"><strong>Photo selected</strong></td>
+    <td align="center"><strong>Enhancing</strong></td>
+    <td align="center"><strong>Before / After</strong></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><img src="Images/screenshots/05-zoom-compare.jpg" alt="Zoomed before and after comparison" width="100%"></td>
+    <td align="center" width="25%"><img src="Images/screenshots/06-sample-result.jpg" alt="Enhanced sample result" width="100%"></td>
+    <td align="center" width="25%"><img src="Images/screenshots/07-history.jpg" alt="Enhancement history" width="100%"></td>
+    <td align="center" width="25%"><img src="Images/screenshots/08-settings.jpg" alt="Application settings" width="100%"></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>Zoom compare</strong></td>
+    <td align="center"><strong>Sample result</strong></td>
+    <td align="center"><strong>History</strong></td>
+    <td align="center"><strong>Settings</strong></td>
+  </tr>
+</table>
+
+## Features
 
 | Feature | Description |
-| :--- | :--- |
-| **TenSeiNet Upscaling** | Our own small 2x network, up to 4x on small pictures. |
-| **Automatic Color** | Exposure, contrast and color are adjusted to each picture. |
-| **Local Processing** | Your photos never leave your device. |
-| **Before / After and Zoom** | Drag to compare, pinch or double tap to zoom. |
-| **History** | Keeps your recent results. |
-| **In-App Updates** | Checks the latest release and downloads it for you. |
+| --- | --- |
+| **TenSeiNet upscaling** | A purpose-built compact model for 2x enhancement, with up to 4x output for small images. |
+| **Automatic size and colour** | Output dimensions, exposure, contrast, white balance and colour are adjusted for each image. |
+| **Fully on-device** | Photos are processed locally and are not uploaded to a server. |
+| **Before / After comparison** | Drag the divider to compare the original and enhanced image in the same view. |
+| **Zoom inspection** | Pinch or double-tap to inspect fine detail at high magnification. |
+| **Progress and cancellation** | Enhancement progress, estimated time remaining and cancellation are shown during processing. |
+| **History** | Recent results are stored in the app for quick access, download or deletion. |
+| **Flexible saving** | Save to the gallery automatically or manually, in Auto, JPG or PNG format. |
+| **Share and full view** | Open the enhanced image at full size or share it directly from the result screen. |
+| **In-app updates** | Check for the latest GitHub release and download updates from inside the app. |
+| **Haptic feedback** | Optional vibration on tap, configurable in Settings. |
 
-## 📥 Installation
+## How It Works
 
-> **Note:** We provide pre-compiled APKs for easy installation. You do not need to build the source code yourself.
+1. Select a JPG, PNG or WebP image from the gallery.
+2. TenSei Upscale analyses the image and chooses the output size and colour correction automatically.
+3. TenSeiNet performs the upscaling on the device through ONNX Runtime.
+4. Compare the original and enhanced versions with the slider and zoom controls.
+5. Save the result to the gallery or share it with another app.
 
-1. Go to the [Releases](../../releases) tab on this GitHub repository.
-2. Download `TenSei-Upscale-arm64-v8a.apk` (most phones) or `TenSei-Upscale-armeabi-v7a.apk` (older 32-bit phones).
-3. Open the APK on your Android device and install it (you may need to allow installations from unknown sources).
-4. Launch **TenSei Upscale** and enjoy!
+## Download
 
-📢 Community
+Download the latest build from the [Releases](https://github.com/Koustubh12345/TenSei-Upscale-image/releases/latest) page.
 
-Telegram
+| Build | Recommended for |
+| --- | --- |
+| `TenSei-Upscale-arm64-v8a.apk` | Most modern Android phones |
+| `TenSei-Upscale-armeabi-v7a.apk` | Older 32-bit Android phones |
 
-- Username: "@getthefckoutofheree" (https://t.me/getthefckoutofheree)
-- Channel: "GetTheFuckoutofhear" (https://t.me/GettheFuckoutofhear)
-- Mods Channel: "TenseiMods" (https://t.me/TenseiMods)
+Android may ask for permission to install apps from your browser or file manager. Allow it only for the source you downloaded the APK from.
 
-## 🛠️ Build
+## Requirements
 
-Run `gradle assembleRelease` with Gradle 9.3.1 and JDK 21. To sign with your own key, add a `keystore.properties` file with `storeFile`, `storePassword`, `keyAlias` and `keyPassword`.
+- Android 7.0 (API 24) or newer
+- ARM64 or ARMv7 device, depending on the APK variant
+- No account or internet connection required for image enhancement
 
-## 📄 License & Usage
+Internet access is used only when checking for and downloading application updates.
 
-**Copyright (c) 2026 Koustubh Gaikwad (TenSei). All rights reserved.**
+## Technology
 
-This source code is provided for educational and review purposes only.
-- You **may** view the code and use the provided APKs for your personal needs.
-- You **must obtain explicit written permission** from the author before editing, modifying, adding new functions, or distributing this software for commercial or public purposes.
-- If you use or fork this codebase to create a new application or feature, you **MUST** seek permission first.
+| Area | Technology |
+| --- | --- |
+| Language | Kotlin |
+| UI | Jetpack Compose, Material 3 |
+| Image model | TenSeiNet, ONNX |
+| Inference | ONNX Runtime for Android |
+| Image loading | Coil |
+| Concurrency | Kotlin Coroutines |
+| Architecture | ViewModel-driven single-activity application |
 
----
+## Project Structure
+
+```text
+TenSei-Upscale-image/
+|-- app/
+|   |-- src/main/java/com/tensei/upscale/
+|   |   |-- data/       History, settings and update handling
+|   |   |-- engine/     Upscaling and colour grading
+|   |   `-- ui/         Compose screens, components and theme
+|   `-- src/main/assets/
+|       `-- tenseinet_x2.onnx
+|-- Images/             Banner and README screenshots
+|-- scripts/            Release and APK helper scripts
+`-- training/           TenSeiNet training code and model files
+```
+
+## Building From Source
+
+Requirements:
+
+- JDK 21
+- Gradle 9.3.1
+- Android SDK 36
+
+Build the release APKs:
+
+```bash
+gradle assembleRelease
+```
+
+To sign a release build with your own key, create `keystore.properties` in the project root:
+
+```properties
+storeFile=path/to/keystore.jks
+storePassword=your-store-password
+keyAlias=your-key-alias
+keyPassword=your-key-password
+```
+
+Keep `keystore.properties` and signing keys private. Never commit them to a public repository.
+
+## TenSeiNet
+
+TenSeiNet is a compact 2x upscaling network of approximately 60,000 parameters, trained from scratch for this project. The Android application loads the exported model from `app/src/main/assets/tenseinet_x2.onnx`. Training code and additional model details are available in the [`training`](training) directory.
+
+## Community
+
+- Telegram: [@getthefckoutofheree](https://t.me/getthefckoutofheree)
+- Telegram channel: [GetTheFuckoutofhear](https://t.me/GettheFuckoutofhear)
+- Mods channel: [TenseiMods](https://t.me/TenseiMods)
+- GitHub: [Koustubh12345](https://github.com/Koustubh12345)
+
+## License
+
+Copyright (c) 2026 Koustubh Gaikwad (TenSei). All rights reserved.
+
+This source code is provided for educational and review purposes only. Explicit written permission from the author is required before using, modifying or distributing this software for commercial or public purposes. See [LICENSE](LICENSE) for the full terms.
+
 <div align="center">
-  <i>Created by Koustubh Gaikwad (TenSei)</i>
+  <strong>TenSei Upscale</strong><br>
+  Created by Koustubh Gaikwad (TenSei)
 </div>
