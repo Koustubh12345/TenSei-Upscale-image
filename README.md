@@ -17,13 +17,13 @@
   <table>
     <tr>
       <td align="center"><img src="Images/screenshot1.jpg" alt="Home Screen" width="220" /></td>
-      <td align="center"><img src="Images/screenshot2.jpg" alt="Processing Screen" width="220" /></td>
-      <td align="center"><img src="Images/screenshot3.jpg" alt="Enhanced Result" width="220" /></td>
+      <td align="center"><img src="Images/screenshot2.jpg" alt="Before and After" width="220" /></td>
+      <td align="center"><img src="Images/screenshot3.jpg" alt="Save to Gallery" width="220" /></td>
     </tr>
     <tr>
       <td align="center"><b>Home Screen</b></td>
-      <td align="center"><b>Progress UI</b></td>
-      <td align="center"><b>Enhanced Result</b></td>
+      <td align="center"><b>Before / After</b></td>
+      <td align="center"><b>Save to Gallery</b></td>
     </tr>
   </table>
 </div>
@@ -32,17 +32,19 @@
 
 | Feature | Description |
 | :--- | :--- |
-| **High-Definition Upscaling** | Scale smoothly without aggressive pixelation to recover details. |
-| **Local Processing** | Keeps everything on your device to maintain strict user privacy. |
-| **Material Glass UI** | Stunning, modern interface with adaptive blurs and liquid animations. |
-| **Gallery Integration** | Instantly saves directly to your device's Pictures folder in pristine quality. |
+| **TenSeiNet Upscaling** | Our own small 2x network, up to 4x on small pictures. |
+| **Automatic Color** | Exposure, contrast and color are adjusted to each picture. |
+| **Local Processing** | Your photos never leave your device. |
+| **Before / After and Zoom** | Drag to compare, pinch or double tap to zoom. |
+| **History** | Keeps your recent results. |
+| **In-App Updates** | Checks the latest release and downloads it for you. |
 
 ## 📥 Installation
 
 > **Note:** We provide pre-compiled APKs for easy installation. You do not need to build the source code yourself.
 
 1. Go to the [Releases](../../releases) tab on this GitHub repository.
-2. Download the latest `TenSei-Upscale.apk`.
+2. Download `TenSei-Upscale-arm64-v8a.apk` (most phones) or `TenSei-Upscale-armeabi-v7a.apk` (older 32-bit phones).
 3. Open the APK on your Android device and install it (you may need to allow installations from unknown sources).
 4. Launch **TenSei Upscale** and enjoy!
 
@@ -53,6 +55,10 @@ Telegram
 - Username: "@getthefckoutofheree" (https://t.me/getthefckoutofheree)
 - Channel: "GetTheFuckoutofhear" (https://t.me/GettheFuckoutofhear)
 - Mods Channel: "TenseiMods" (https://t.me/TenseiMods)
+
+## 🛠️ Build
+
+Run `gradle assembleRelease` with Gradle 9.3.1 and JDK 21. To sign with your own key, add a `keystore.properties` file with `storeFile`, `storePassword`, `keyAlias` and `keyPassword`.
 
 ## 📄 License & Usage
 
