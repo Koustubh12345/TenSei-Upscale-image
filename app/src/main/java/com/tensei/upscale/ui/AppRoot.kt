@@ -23,9 +23,32 @@ import androidx.compose.ui.unit.dp
 import com.tensei.upscale.AppViewModel
 import com.tensei.upscale.Screen
 import com.tensei.upscale.ui.theme.MyApplicationTheme
+import com.tensei.upscale.ui.theme.Palette
+import com.tensei.upscale.data.ThemeMode
+import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.isSystemInDarkTheme
 
 @Composable
 fun AppRoot(vm: AppViewModel) {
+    val dark = when (vm.settings.theme) {
+        ThemeMode.SYSTEM -> isSystemInDarkTheme()
+        ThemeMode.LIGHT -> false
+        ThemeMode.DARK -> true
+    }
+    Palette.dark = dark
+    val activity = LocalContext.current as? ComponentActivity
+    LaunchedEffect(dark) {
+        val clear = android.graphics.Color.TRANSPARENT
+        activity?.enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(clear),
+            navigationBarStyle = if (dark) SystemBarStyle.dark(clear) else SystemBarStyle.light(clear, clear)
+        )
+    }
+    NotificationPermission(vm.busy)
     MyApplicationTheme {
         val widthPx = LocalContext.current.resources.displayMetrics.widthPixels
         CompositionLocalProvider(
@@ -75,5 +98,17 @@ fun AppRoot(vm: AppViewModel) {
                 if (splash) Splash(onReveal = { revealed = true }, onDone = { splash = false })
             }
         }
+    }
+}
+
+@Composable
+private fun NotificationPermission(busy: Boolean) {
+    val context = LocalContext.current
+    val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
+    LaunchedEffect(busy) {
+        if (busy && android.os.Build.VERSION.SDK_INT >= 33 &&
+            context.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) !=
+            android.content.pm.PackageManager.PERMISSION_GRANTED
+        ) ask.launch(android.Manifest.permission.POST_NOTIFICATIONS)
     }
 }

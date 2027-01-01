@@ -9,7 +9,7 @@ plugins {
 val keystoreFile = rootProject.file("keystore.properties")
 val keystore = Properties().apply { if (keystoreFile.exists()) keystoreFile.inputStream().use { load(it) } }
 val emulatorAbi = providers.gradleProperty("emulatorAbi").orNull
-val appVersion = providers.gradleProperty("appVersion").orNull ?: "2.0"
+val appVersion = providers.gradleProperty("appVersion").orNull ?: "2.1"
 
 android {
     namespace = "com.tensei.upscale"
@@ -19,7 +19,7 @@ android {
         applicationId = "com.tensei.upscale"
         minSdk = 24
         targetSdk = 36
-        versionCode = 5
+        versionCode = 9
         versionName = appVersion
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

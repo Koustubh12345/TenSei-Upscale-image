@@ -2,6 +2,7 @@ package com.tensei.upscale
 
 import android.app.Application
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Rect
@@ -148,6 +149,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         val s = settings
         result = null
         progress = Progress(0, 0, null)
+        val context = getApplication<Application>()
+        val picture = preview
+        ProgressService.start(context, picture)
+        var notifiedAt = 0L
         job = viewModelScope.launch {
             try {
                 val item = withContext(Dispatchers.Default) {
@@ -186,6 +191,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                         val left = if (done < 2) null
                         else ((now - firstTileAt) * (total - done) / done / 1000).toInt()
                         progress = Progress(done, total, left)
+                        if (now - notifiedAt > 900) {
+                            notifiedAt = now
+                            ProgressService.update(context, live ?: picture, done * 100 / max(1, total), left)
+                        }
                     }
                     val output = enhanced.bitmap
                     val png = s.format == SaveFormat.PNG || (s.format == SaveFormat.AUTO && output.hasAlpha())
@@ -198,6 +207,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 history = historyStore.list()
                 result = item
                 if (s.autoSave) save(item)
+                val done = withContext(Dispatchers.IO) {
+                    BitmapFactory.decodeFile(
+                        historyStore.result(item).path,
+                        BitmapFactory.Options().apply { inSampleSize = max(1, max(item.width, item.height) / 640) }
+                    )
+                }
+                ProgressService.finished(context, done, "${item.width}\u00d7${item.height} in ${item.seconds}s")
             } catch (e: CancellationException) {
                 throw e
             } catch (e: OutOfMemoryError) {
@@ -205,6 +221,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             } catch (e: Throwable) {
                 toast("Failed: ${e.message ?: "unknown error"}")
             } finally {
+                ProgressService.stop(context)
                 progress = null
                 live = null
             }
@@ -213,6 +230,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun cancel() {
         job?.cancel()
+    }
+
+    override fun onCleared() {
+        ProgressService.stop(getApplication())
     }
 
     fun save(item: HistoryItem) {

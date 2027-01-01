@@ -26,6 +26,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.tensei.upscale.AppViewModel
+import com.tensei.upscale.ui.theme.Muted
+import com.tensei.upscale.ui.theme.Paper
 import com.tensei.upscale.R
 import kotlinx.coroutines.delay
 
@@ -75,13 +77,13 @@ fun UpdateSheet(vm: AppViewModel, bottom: Dp) {
             val info = update ?: return@AnimatedVisibility
             Column(
                 Modifier.padding(start = 16.dp, end = 16.dp, bottom = bottom).fillMaxWidth()
-                    .clip(RoundedCornerShape(28.dp)).background(Color.White).padding(20.dp),
+                    .clip(RoundedCornerShape(28.dp)).background(Paper).padding(20.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Image(painterResource(R.drawable.ic_tensei_star), null, Modifier.size(40.dp))
                 Spacer(Modifier.height(10.dp))
                 Label("Version ${info.version} is ready", 19.sp, align = TextAlign.Center)
-                Label("${"%.1f".format(info.size / 1048576f)} MB", 12.sp, color = Color(0xFF777777))
+                Label("${"%.1f".format(info.size / 1048576f)} MB", 12.sp, color = Muted)
                 if (info.notes.isNotEmpty()) {
                     Box(Modifier.padding(top = 10.dp).heightIn(max = 130.dp).verticalScroll(rememberScrollState())) {
                         Label(info.notes, 13.sp, bold = false, maxLines = 40)
@@ -99,7 +101,7 @@ fun UpdateSheet(vm: AppViewModel, bottom: Dp) {
                     modifier = Modifier.fillMaxWidth().height(52.dp)
                 ) { if (progress == null) vm.installUpdate() }
                 Box(Modifier.padding(top = 6.dp).bouncy { vm.dismissUpdate() }.padding(10.dp)) {
-                    Label("Later", 14.sp, color = Color(0xFF555555))
+                    Label("Later", 14.sp, color = Muted)
                 }
             }
         }

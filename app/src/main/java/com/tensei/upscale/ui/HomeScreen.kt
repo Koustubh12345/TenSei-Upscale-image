@@ -31,6 +31,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -47,6 +48,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.tensei.upscale.AppViewModel
+import com.tensei.upscale.ui.theme.Glass
+import com.tensei.upscale.ui.theme.Ink
+import com.tensei.upscale.ui.theme.Palette
+import com.tensei.upscale.ui.theme.Paper
 import com.tensei.upscale.Progress
 import com.tensei.upscale.R
 import com.tensei.upscale.Screen
@@ -179,7 +184,7 @@ private fun Header(vm: AppViewModel) {
         )
         Row(
             Modifier.offset(430.px, 78.px).size(127.px, 63.px).clip(CircleShape)
-                .background(Color.White).padding(horizontal = 9.px),
+                .background(Paper).padding(horizontal = 9.px),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Box(
@@ -187,14 +192,16 @@ private fun Header(vm: AppViewModel) {
                 contentAlignment = Alignment.Center
             ) {
                 Image(painterResource(R.drawable.ic_history), "History",
-                    Modifier.size(38.px).graphicsLayer { rotationZ = historyAngle })
+                    Modifier.size(38.px).graphicsLayer { rotationZ = historyAngle },
+                    colorFilter = if (Palette.dark) ColorFilter.tint(Ink) else null)
             }
             Box(
                 Modifier.weight(1f).fillMaxHeight().bouncy { gearTurns++; vm.screen = Screen.SETTINGS },
                 contentAlignment = Alignment.Center
             ) {
                 Image(painterResource(R.drawable.ic_settings), "Settings",
-                    Modifier.size(38.px).graphicsLayer { rotationZ = gearAngle })
+                    Modifier.size(38.px).graphicsLayer { rotationZ = gearAngle },
+                    colorFilter = if (Palette.dark) ColorFilter.tint(Ink) else null)
             }
         }
     }
@@ -212,7 +219,8 @@ private fun EmptyCard(onOpen: () -> Unit) {
     Box(
         Modifier.fillMaxSize().clickable(remember { MutableInteractionSource() }, indication = null, onClick = onOpen)
     ) {
-        Image(painterResource(R.drawable.card_glass), null, Modifier.fillMaxSize(), contentScale = ContentScale.FillBounds)
+        if (Palette.dark) Box(Modifier.fillMaxSize().clip(RoundedCornerShape(28.px)).background(Glass))
+        else Image(painterResource(R.drawable.card_glass), null, Modifier.fillMaxSize(), contentScale = ContentScale.FillBounds)
         Canvas(Modifier.offset(208.px, 64.px).size(107.px)) {
             for (i in 0..1) {
                 val wave = (pulse + i * 0.5f) % 1f
@@ -229,17 +237,18 @@ private fun EmptyCard(onOpen: () -> Unit) {
         Box(
             Modifier.offset(208.px, 64.px).size(107.px)
                 .graphicsLayer { translationY = -lift * 6.dp.toPx() }
-                .bouncy(onClick = onOpen).clip(RoundedCornerShape(32.px)).background(Color.White),
+                .bouncy(onClick = onOpen).clip(RoundedCornerShape(32.px)).background(Paper),
             contentAlignment = Alignment.Center
         ) {
+            val plus = Ink
             Canvas(Modifier.size(31.px)) {
                 val stroke = size.width * 5f / 31f
-                drawLine(Color.Black, Offset(0f, center.y), Offset(size.width, center.y), stroke, StrokeCap.Butt)
-                drawLine(Color.Black, Offset(center.x, 0f), Offset(center.x, size.height), stroke, StrokeCap.Butt)
+                drawLine(plus, Offset(0f, center.y), Offset(size.width, center.y), stroke, StrokeCap.Butt)
+                drawLine(plus, Offset(center.x, 0f), Offset(center.x, size.height), stroke, StrokeCap.Butt)
             }
         }
         Box(Modifier.offset(y = 195.px).fillMaxWidth().height(44.px), Alignment.Center) {
-            Label("Choose a photo", 22.sp, color = Color.White, maxLines = 1)
+            Label("Choose a photo", 22.sp, color = if (Palette.dark) Ink else Color.White, maxLines = 1)
         }
         Box(Modifier.offset(y = 259.px).fillMaxWidth().height(30.px), Alignment.Center) {
             Label("JPG, PNG or WebP", 13.sp, maxLines = 1)
@@ -247,7 +256,9 @@ private fun EmptyCard(onOpen: () -> Unit) {
         BlackButton(
             "Open gallery",
             Modifier.offset(57.px, 333.px).size(410.px, 72.px),
-            brush = Brush.horizontalGradient(listOf(Color(0xFF474747), Color.Black)),
+            brush = Brush.horizontalGradient(
+                if (Palette.dark) listOf(Color.White, Color(0xFFD9D9DE)) else listOf(Color(0xFF474747), Color.Black)
+            ),
             onClick = onOpen
         )
     }
@@ -256,7 +267,7 @@ private fun EmptyCard(onOpen: () -> Unit) {
 @Composable
 private fun SmallPill(text: String, onClick: () -> Unit) {
     Box(
-        Modifier.height(42.dp).bouncy(onClick = onClick).clip(CircleShape).background(Color.White)
+        Modifier.height(42.dp).bouncy(onClick = onClick).clip(CircleShape).background(Paper)
             .padding(horizontal = 17.dp),
         contentAlignment = Alignment.Center
     ) { Label(text, 13.sp, maxLines = 1) }
@@ -291,7 +302,7 @@ private fun Working(progress: Progress, live: android.graphics.Bitmap) {
         }
         Box(
             Modifier.align(Alignment.BottomCenter).padding(bottom = 18.dp).clip(CircleShape)
-                .background(Color(0xE6FFFFFF)).padding(horizontal = 18.dp, vertical = 9.dp)
+                .background(Paper.copy(alpha = 0.9f)).padding(horizontal = 18.dp, vertical = 9.dp)
         ) { Label(detail, 13.sp, maxLines = 1) }
         Box(
             Modifier.align(Alignment.BottomStart).fillMaxWidth(fraction).height(4.dp)

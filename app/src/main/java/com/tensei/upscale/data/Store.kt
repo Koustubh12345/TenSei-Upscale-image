@@ -10,12 +10,15 @@ import java.io.File
 import org.json.JSONArray
 import org.json.JSONObject
 
+enum class ThemeMode(val label: String) { SYSTEM("System"), LIGHT("Light"), DARK("Dark") }
+
 enum class SaveFormat(val label: String) { AUTO("Auto"), JPG("JPG"), PNG("PNG") }
 
 data class Settings(
     val format: SaveFormat = SaveFormat.AUTO,
     val autoSave: Boolean = false,
-    val haptics: Boolean = true
+    val haptics: Boolean = true,
+    val theme: ThemeMode = ThemeMode.SYSTEM
 )
 
 class SettingsStore(context: Context) {
@@ -26,13 +29,15 @@ class SettingsStore(context: Context) {
         return Settings(
             format = SaveFormat.values().firstOrNull { it.name == prefs.getString("format", null) } ?: d.format,
             autoSave = prefs.getBoolean("autoSave", d.autoSave),
-            haptics = prefs.getBoolean("haptics", d.haptics)
+            haptics = prefs.getBoolean("haptics", d.haptics),
+            theme = ThemeMode.values().firstOrNull { it.name == prefs.getString("theme", null) } ?: d.theme
         )
     }
 
     fun save(s: Settings) {
         prefs.edit()
             .putString("format", s.format.name)
+            .putString("theme", s.theme.name)
             .putBoolean("autoSave", s.autoSave)
             .putBoolean("haptics", s.haptics)
             .apply()

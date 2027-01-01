@@ -38,9 +38,13 @@ import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import coil.size.Precision
 import com.tensei.upscale.AppViewModel
+import com.tensei.upscale.ui.theme.Ink
+import com.tensei.upscale.ui.theme.Muted
+import com.tensei.upscale.ui.theme.Paper
 import com.tensei.upscale.R
 import com.tensei.upscale.data.HistoryItem
 import com.tensei.upscale.data.SaveFormat
+import com.tensei.upscale.data.ThemeMode
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -84,12 +88,12 @@ fun HistoryScreen(vm: AppViewModel, shift: Dp, navBottom: Dp) {
                 Modifier.height(36.dp).bouncy {
                     if (confirmClear) vm.clearHistory()
                     confirmClear = !confirmClear
-                }.clip(CircleShape).background(if (confirmClear) Color.Black else Color.White)
+                }.clip(CircleShape).background(if (confirmClear) Ink else Paper)
                     .padding(horizontal = 16.dp),
                 contentAlignment = Alignment.Center
             ) {
                 Label(if (confirmClear) "Tap to confirm" else "Clear all", 12.sp,
-                    color = if (confirmClear) Color.White else Color.Black)
+                    color = if (confirmClear) Paper else Ink)
             }
         }
     }) {
@@ -122,7 +126,7 @@ private fun HistoryRow(vm: AppViewModel, item: HistoryItem, save: (HistoryItem) 
         Column(Modifier.weight(1f).padding(horizontal = 12.dp), Arrangement.spacedBy(3.dp)) {
             Label("${item.width}×${item.height}", 15.sp, maxLines = 1)
             Label(item.label, 12.sp, bold = false, maxLines = 1)
-            Label(date, 12.sp, color = Color(0xFF666666), bold = false, maxLines = 1)
+            Label(date, 12.sp, color = Muted, bold = false, maxLines = 1)
         }
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             RoundIcon(R.drawable.ic_download, "Save") { save(item) }
@@ -136,6 +140,13 @@ fun SettingsScreen(vm: AppViewModel, shift: Dp, navBottom: Dp) {
     val s = vm.settings
     Page("Settings", vm, shift, navBottom) {
         Column(Modifier.verticalScroll(rememberScrollState()), Arrangement.spacedBy(12.dp)) {
+            Appear(0) {
+                Section("Theme", "System follows your phone's setting.") {
+                    Segmented(ThemeMode.values().toList(), s.theme, { it.label }, Modifier.fillMaxWidth()) {
+                        vm.update(s.copy(theme = it))
+                    }
+                }
+            }
             Appear(0) {
                 Section("File format", "Auto uses PNG only for pictures with transparency.") {
                     Segmented(SaveFormat.values().toList(), s.format, { it.label }, Modifier.fillMaxWidth()) {
@@ -158,12 +169,12 @@ fun SettingsScreen(vm: AppViewModel, shift: Dp, navBottom: Dp) {
                 Row(Modifier.fillMaxWidth().glass().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Label("Updates", 15.sp)
-                        Label("Version ${com.tensei.upscale.BuildConfig.VERSION_NAME}", 12.sp, color = Color(0xFF555555), bold = false)
+                        Label("Version ${com.tensei.upscale.BuildConfig.VERSION_NAME}", 12.sp, color = Muted, bold = false)
                     }
                     Box(
                         Modifier.bouncy { vm.checkForUpdate(manual = true) }.clip(CircleShape)
-                            .background(Color.Black).padding(horizontal = 18.dp, vertical = 10.dp)
-                    ) { Label("Check", 13.sp, color = Color.White) }
+                            .background(Ink).padding(horizontal = 18.dp, vertical = 10.dp)
+                    ) { Label("Check", 13.sp, color = Paper) }
                 }
             }
             Appear(4) { Developer() }
@@ -185,7 +196,8 @@ private fun Developer() {
             Label("Developer", 15.sp, Modifier.weight(1f))
             Image(
                 painterResource(R.drawable.ic_chevron), if (open) "Hide" else "Show",
-                Modifier.size(22.dp).graphicsLayer { rotationZ = turn }
+                Modifier.size(22.dp).graphicsLayer { rotationZ = turn },
+                colorFilter = ColorFilter.tint(Ink)
             )
         }
         AnimatedVisibility(open) {
@@ -205,15 +217,15 @@ private fun Developer() {
 private fun LinkRow(icon: Int, title: String, subtitle: String, onClick: () -> Unit) {
     Row(
         Modifier.fillMaxWidth().bouncy(onClick = onClick).clip(RoundedCornerShape(18.dp))
-            .background(Color.White).padding(12.dp),
+            .background(Paper).padding(12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Box(Modifier.size(40.dp).clip(CircleShape).background(Color.Black), Alignment.Center) {
-            Image(painterResource(icon), null, Modifier.size(20.dp), colorFilter = ColorFilter.tint(Color.White))
+        Box(Modifier.size(40.dp).clip(CircleShape).background(Ink), Alignment.Center) {
+            Image(painterResource(icon), null, Modifier.size(20.dp), colorFilter = ColorFilter.tint(Paper))
         }
         Column(Modifier.padding(start = 12.dp)) {
             Label(title, 14.sp, maxLines = 1)
-            Label(subtitle, 12.sp, color = Color(0xFF666666), bold = false, maxLines = 1)
+            Label(subtitle, 12.sp, color = Muted, bold = false, maxLines = 1)
         }
     }
 }
@@ -222,7 +234,7 @@ private fun LinkRow(icon: Int, title: String, subtitle: String, onClick: () -> U
 private fun Section(title: String, hint: String, content: @Composable () -> Unit) {
     Column(Modifier.fillMaxWidth().glass().padding(16.dp), Arrangement.spacedBy(8.dp)) {
         Label(title, 15.sp)
-        Label(hint, 12.sp, color = Color(0xFF555555), bold = false, maxLines = 3)
+        Label(hint, 12.sp, color = Muted, bold = false, maxLines = 3)
         content()
     }
 }
@@ -234,9 +246,9 @@ private fun Toggle(title: String, on: Boolean, change: (Boolean) -> Unit) {
         Switch(
             on, change,
             colors = SwitchDefaults.colors(
-                checkedThumbColor = Color.White, checkedTrackColor = Color.Black,
-                uncheckedThumbColor = Color.Black, uncheckedTrackColor = Color.White,
-                uncheckedBorderColor = Color.Black
+                checkedThumbColor = Paper, checkedTrackColor = Ink,
+                uncheckedThumbColor = Ink, uncheckedTrackColor = Paper,
+                uncheckedBorderColor = Ink
             )
         )
     }

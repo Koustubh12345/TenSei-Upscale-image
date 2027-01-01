@@ -36,6 +36,10 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.tensei.upscale.R
+import com.tensei.upscale.ui.theme.Glass
+import com.tensei.upscale.ui.theme.Ink
+import com.tensei.upscale.ui.theme.Palette
+import com.tensei.upscale.ui.theme.Paper
 import kotlin.math.cos
 import kotlin.math.sin
 
@@ -54,7 +58,7 @@ fun Label(
     text: String,
     size: TextUnit,
     modifier: Modifier = Modifier,
-    color: Color = Color.Black,
+    color: Color = Ink,
     bold: Boolean = true,
     align: TextAlign? = null,
     maxLines: Int = 2
@@ -89,7 +93,7 @@ fun AppBackground(shift: Dp) {
         0f, (2 * Math.PI).toFloat(),
         infiniteRepeatable(tween(14000, easing = LinearEasing)), label = "angle"
     )
-    Box(Modifier.fillMaxSize().background(Color(0xFFF8F8F8))) {
+    Box(Modifier.fillMaxSize().background(if (Palette.dark) Color(0xFF0E0E11) else Color(0xFFF8F8F8))) {
         @Composable
         fun art(modifier: Modifier) = Image(
             painterResource(R.drawable.bg_home), null,
@@ -98,8 +102,18 @@ fun AppBackground(shift: Dp) {
                 .wrapContentSize(Alignment.TopCenter, unbounded = true)
                 .requiredSize(589.px, 1280.px)
         )
-        art(Modifier)
-        if (shift > 0.dp) art(Modifier.offset(y = shift))
+        if (Palette.dark) {
+            Box(
+                Modifier.fillMaxWidth().fillMaxHeight(0.55f).background(
+                    Brush.verticalGradient(
+                        listOf(Color(0xFFC63A1E), Color(0xFF8A2A17), Color(0xFF3A1610), Color(0xFF0E0E11))
+                    )
+                )
+            )
+        } else {
+            art(Modifier)
+            if (shift > 0.dp) art(Modifier.offset(y = shift))
+        }
         Canvas(Modifier.fillMaxSize()) {
             fun glow(color: Color, x: Float, y: Float, radius: Float) = drawCircle(
                 Brush.radialGradient(listOf(color, color.copy(alpha = 0f)), Offset(x, y), radius),
@@ -117,7 +131,7 @@ fun BlackButton(
     text: String,
     modifier: Modifier,
     fill: Float? = null,
-    brush: Brush = Brush.horizontalGradient(listOf(Color.Black, Color.Black)),
+    brush: Brush = Brush.horizontalGradient(listOf(Ink, Ink)),
     onClick: () -> Unit
 ) {
     val shine = rememberInfiniteTransition(label = "shine")
@@ -147,7 +161,7 @@ fun BlackButton(
                 )
             )
         }
-        Label(text, 15.5.sp, color = Color.White, maxLines = 1)
+        Label(text, 15.5.sp, color = if (fill != null && !Palette.dark) Color.White else Paper, maxLines = 1)
     }
 }
 
@@ -161,18 +175,18 @@ fun <T> Segmented(
     onSelect: (T) -> Unit
 ) {
     BoxWithConstraints(
-        modifier.height(40.dp).clip(CircleShape).background(Color.White).padding(3.dp)
+        modifier.height(40.dp).clip(CircleShape).background(Paper).padding(3.dp)
     ) {
         val cell = maxWidth / options.size
         val x by animateDpAsState(
             cell * options.indexOf(selected).coerceAtLeast(0),
             spring(dampingRatio = 0.7f, stiffness = Spring.StiffnessMediumLow), label = "marker"
         )
-        Box(Modifier.offset(x = x).width(cell).fillMaxHeight().clip(CircleShape).background(Color.Black))
+        Box(Modifier.offset(x = x).width(cell).fillMaxHeight().clip(CircleShape).background(Ink))
         Row(Modifier.fillMaxSize()) {
             options.forEach { option ->
                 val color by animateColorAsState(
-                    if (option == selected) Color.White else Color.Black, label = "text"
+                    if (option == selected) Paper else Ink, label = "text"
                 )
                 Box(
                     Modifier.weight(1f).fillMaxHeight().bouncy(enabled) { onSelect(option) },
@@ -186,11 +200,11 @@ fun <T> Segmented(
 @Composable
 fun RoundIcon(icon: Int, description: String, onClick: () -> Unit) {
     Box(
-        Modifier.size(42.dp).bouncy(onClick = onClick).clip(CircleShape).background(Color.White),
+        Modifier.size(42.dp).bouncy(onClick = onClick).clip(CircleShape).background(Paper),
         contentAlignment = Alignment.Center
     ) {
-        Image(painterResource(icon), description, Modifier.size(22.dp), colorFilter = ColorFilter.tint(Color.Black))
+        Image(painterResource(icon), description, Modifier.size(22.dp), colorFilter = ColorFilter.tint(Ink))
     }
 }
 
-fun Modifier.glass(): Modifier = clip(RoundedCornerShape(28.px)).background(Color(0xB3FFFFFF))
+fun Modifier.glass(): Modifier = clip(RoundedCornerShape(28.px)).background(Glass)
