@@ -8,14 +8,14 @@
 Sharper photos and artwork, automatic color, and nothing ever uploaded.
 
 <a href="https://github.com/Koustubh12345/TenSei-Upscale-image/releases/latest"><img src="https://img.shields.io/badge/Download-Latest%20APK-111111?style=for-the-badge&logo=android&logoColor=white" alt="Download latest APK"></a>
-<a href="#support"><img src="https://img.shields.io/badge/Support-Google%20Pay-F4471D?style=for-the-badge&logo=googlepay&logoColor=white" alt="Support with Google Pay"></a>
+<a href="#scan-and-donate"><img src="https://img.shields.io/badge/Scan%20and-Donate-F4471D?style=for-the-badge&logo=googlepay&logoColor=white" alt="Scan and Donate"></a>
 
 <img src="https://img.shields.io/github/v/release/Koustubh12345/TenSei-Upscale-image?style=flat-square&color=F4471D" alt="Latest release">
 <img src="https://img.shields.io/github/downloads/Koustubh12345/TenSei-Upscale-image/total?style=flat-square&color=111111" alt="Downloads">
 <img src="https://img.shields.io/github/stars/Koustubh12345/TenSei-Upscale-image?style=flat-square&color=111111" alt="Stars">
 <img src="https://img.shields.io/badge/Android-7.0%2B-3DDC84?style=flat-square" alt="Android 7.0 and above">
 
-[Features](#features) · [Download](#download) · [How it works](#how-it-works) · [Build](#building-from-source) · [Support](#support)
+[Features](#features) · [Download](#download) · [How it works](#how-it-works) · [Build](#building-from-source) · [Donate](#scan-and-donate)
 
 </div>
 
@@ -161,15 +161,11 @@ Keep `keystore.properties` and signing keys private. Never commit them to a publ
 
 TenSeiNet is a compact 2x upscaling network of approximately 60,000 parameters, trained from scratch for this project. The Android application loads the exported model from `app/src/main/assets/tenseinet_x2.onnx`. Training code and additional model details are available in the [`training`](training) directory.
 
-## Support
+## Scan and Donate
 
-If TenSei Upscale is useful to you, you can support its development through UPI.
+If TenSei Upscale is useful to you, scan the code with any UPI app to donate.
 
 <div align="center">
-
-<a href="https://koustubh12345.github.io/TenSei-Upscale-image/pay.html"><img src="https://img.shields.io/badge/Pay%20with-Google%20Pay-4285F4?style=for-the-badge&logo=googlepay&logoColor=white" alt="Pay with Google Pay" height="44"></a>
-
-<br><br>
 
 <img src="Images/upi-qr.png" alt="UPI QR code" width="220"><br>
 <sub>Scan with Google Pay or any UPI app</sub>
