@@ -14,11 +14,12 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-          cache: gradle
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: current
       - name: Build release APKs
-        run: |
-          chmod +x ./gradlew
-          ./gradlew assembleRelease
+        run: gradle assembleRelease --stacktrace
       - name: Prepare APKs
         run: |
           mkdir -p dist
