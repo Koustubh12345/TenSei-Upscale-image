@@ -2,6 +2,10 @@ package com.tensei.upscale.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -41,27 +45,34 @@ fun AppRoot(vm: AppViewModel) {
                     else -> vm.removePhoto()
                 }
             }
+            var splash by rememberSaveable { mutableStateOf(true) }
+            var revealed by rememberSaveable { mutableStateOf(false) }
             Box(Modifier.fillMaxSize()) {
                 AppBackground(shift)
-                AnimatedContent(
-                    targetState = vm.screen,
-                    transitionSpec = {
-                        val direction = if (targetState == Screen.HOME) -1 else 1
-                        val motion = tween<androidx.compose.ui.unit.IntOffset>(380, easing = FastOutSlowInEasing)
-                        (slideInHorizontally(motion) { direction * it / 4 } + fadeIn(tween(300))) togetherWith
-                            (slideOutHorizontally(motion) { -direction * it / 4 } + fadeOut(tween(180)))
-                    },
-                    label = "screen"
-                ) { screen ->
-                    when (screen) {
-                        Screen.HOME -> HomeScreen(vm, shift, navBottom)
-                        Screen.HISTORY -> HistoryScreen(vm, shift, navBottom)
-                        Screen.SETTINGS -> SettingsScreen(vm, shift, navBottom)
-                        Screen.VIEWER -> ViewerScreen(vm, shift, navBottom)
+                CompositionLocalProvider(LocalRevealed provides revealed) {
+                    AnimatedContent(
+                        targetState = vm.screen,
+                        transitionSpec = {
+                            val direction = if (targetState == Screen.HOME) -1 else 1
+                            val motion = spring<androidx.compose.ui.unit.IntOffset>(dampingRatio = 0.82f, stiffness = 320f)
+                            (slideInHorizontally(motion) { direction * it / 3 } + fadeIn(tween(280)) +
+                                scaleIn(tween(360, easing = FastOutSlowInEasing), 0.94f)) togetherWith
+                                (slideOutHorizontally(motion) { -direction * it / 5 } + fadeOut(tween(180)) +
+                                    scaleOut(tween(260), 0.96f))
+                        },
+                        label = "screen"
+                    ) { screen ->
+                        when (screen) {
+                            Screen.HOME -> HomeScreen(vm, shift, navBottom)
+                            Screen.HISTORY -> HistoryScreen(vm, shift, navBottom)
+                            Screen.SETTINGS -> SettingsScreen(vm, shift, navBottom)
+                            Screen.VIEWER -> ViewerScreen(vm, shift, navBottom)
+                        }
                     }
                 }
                 Notice(vm, 104.dp + shift)
                 UpdateSheet(vm, navBottom + 16.dp)
+                if (splash) Splash(onReveal = { revealed = true }, onDone = { splash = false })
             }
         }
     }

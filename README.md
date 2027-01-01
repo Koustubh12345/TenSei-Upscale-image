@@ -8,7 +8,7 @@
 
   <p>
     <a href="https://github.com/Koustubh12345/TenSei-Upscale-image/releases/latest"><img src="https://img.shields.io/badge/Download-Latest%20APK-111111?style=for-the-badge&logo=android&logoColor=white" alt="Download latest APK"></a>
-    <img src="https://img.shields.io/badge/Version-4.0-FF5A2D?style=for-the-badge" alt="Version 4.0">
+    <img src="https://img.shields.io/badge/Version-2.0-FF5A2D?style=for-the-badge" alt="Version 2.0">
     <img src="https://img.shields.io/badge/Android-7.0%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android 7.0 and above">
     <img src="https://img.shields.io/badge/License-Custom-555555?style=for-the-badge" alt="Custom license">
   </p>

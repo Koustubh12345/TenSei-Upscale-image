@@ -74,7 +74,7 @@ fun HomeScreen(vm: AppViewModel, shift: Dp, navBottom: Dp) {
     val progress = vm.progress
 
     BoxWithConstraints(Modifier.fillMaxSize()) {
-        Box(Modifier.offset(y = shift)) { Header(vm) }
+        Box(Modifier.offset(y = shift).entrance(0, -30f)) { Header(vm) }
 
         val preview = vm.preview
         val cardTop = 188.px + shift
@@ -87,7 +87,7 @@ fun HomeScreen(vm: AppViewModel, shift: Dp, navBottom: Dp) {
         )
 
         Box(
-            Modifier.offset(34.px, cardTop).size(cardWidth, height).clip(RoundedCornerShape(28.px))
+            Modifier.offset(34.px, cardTop).size(cardWidth, height).entrance(1, 60f).clip(RoundedCornerShape(28.px))
         ) {
             AnimatedContent(
                 targetState = preview,
@@ -147,7 +147,7 @@ fun HomeScreen(vm: AppViewModel, shift: Dp, navBottom: Dp) {
                 else -> "Enhance"
             },
             fill = if (progress != null) shown else null,
-            modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = bottom).size(525.px, 73.px)
+            modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = bottom).size(525.px, 73.px).entrance(3, 70f)
         ) {
             when {
                 progress != null -> vm.cancel()
@@ -206,10 +206,26 @@ private fun EmptyCard(onOpen: () -> Unit) {
     val lift by float.animateFloat(
         0f, 1f, infiniteRepeatable(tween(1600, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "lift"
     )
+    val pulse by float.animateFloat(
+        0f, 1f, infiniteRepeatable(tween(2400, easing = LinearEasing)), label = "pulse"
+    )
     Box(
         Modifier.fillMaxSize().clickable(remember { MutableInteractionSource() }, indication = null, onClick = onOpen)
     ) {
         Image(painterResource(R.drawable.card_glass), null, Modifier.fillMaxSize(), contentScale = ContentScale.FillBounds)
+        Canvas(Modifier.offset(208.px, 64.px).size(107.px)) {
+            for (i in 0..1) {
+                val wave = (pulse + i * 0.5f) % 1f
+                val grow = 26.dp.toPx() * wave
+                drawRoundRect(
+                    Color.White.copy(alpha = 0.5f * (1f - wave)),
+                    Offset(-grow, -grow - lift * 6.dp.toPx()),
+                    Size(size.width + grow * 2, size.height + grow * 2),
+                    androidx.compose.ui.geometry.CornerRadius(32.px.toPx() + grow),
+                    style = Stroke(1.5.dp.toPx())
+                )
+            }
+        }
         Box(
             Modifier.offset(208.px, 64.px).size(107.px)
                 .graphicsLayer { translationY = -lift * 6.dp.toPx() }

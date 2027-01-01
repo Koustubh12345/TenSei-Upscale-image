@@ -120,6 +120,10 @@ fun BlackButton(
     brush: Brush = Brush.horizontalGradient(listOf(Color.Black, Color.Black)),
     onClick: () -> Unit
 ) {
+    val shine = rememberInfiniteTransition(label = "shine")
+    val sweep by shine.animateFloat(
+        0f, 1f, infiniteRepeatable(tween(3200, easing = LinearEasing)), label = "sweep"
+    )
     Box(
         modifier = modifier.bouncy(onClick = onClick).clip(RoundedCornerShape(22.px)).background(brush),
         contentAlignment = Alignment.Center
@@ -132,6 +136,16 @@ fun BlackButton(
                     size = Size(w, size.height)
                 )
             }
+        }
+        Canvas(Modifier.matchParentSize()) {
+            val x = size.width * (sweep * 2.4f - 0.7f)
+            val band = size.width * 0.22f
+            drawRect(
+                Brush.linearGradient(
+                    listOf(Color.Transparent, Color(0x2EFFFFFF), Color.Transparent),
+                    Offset(x, 0f), Offset(x + band, size.height)
+                )
+            )
         }
         Label(text, 15.5.sp, color = Color.White, maxLines = 1)
     }
