@@ -1,26 +1,25 @@
 <div align="center">
-  <img src="Images/banner.png" alt="TenSei Upscale" width="100%">
 
-  <h1>TenSei Upscale</h1>
+<img src="Images/banner.png" alt="TenSei Upscale" width="100%">
 
-  <p><strong>On-device AI image upscaling for Android.</strong><br>
-  Enhance resolution, colour and detail locally - no account, no upload, no cloud processing.</p>
+# TenSei Upscale
 
-  <p>
-    <a href="https://github.com/Koustubh12345/TenSei-Upscale-image/releases/latest"><img src="https://img.shields.io/badge/Download-Latest%20APK-111111?style=for-the-badge&logo=android&logoColor=white" alt="Download latest APK"></a>
-    <img src="https://img.shields.io/badge/Version-2.0-FF5A2D?style=for-the-badge" alt="Version 2.0">
-    <img src="https://img.shields.io/badge/Android-7.0%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android 7.0 and above">
-    <img src="https://img.shields.io/badge/License-Custom-555555?style=for-the-badge" alt="Custom license">
-  </p>
+**On-device AI image upscaling for Android.**<br>
+Sharper photos and artwork, automatic color, and nothing ever uploaded.
 
-  <p>
-    <a href="https://github.com/Koustubh12345/TenSei-Upscale-image/releases/latest"><b>Download</b></a> &nbsp;·&nbsp;
-    <a href="#features">Features</a> &nbsp;·&nbsp;
-    <a href="#how-it-works">How it works</a> &nbsp;·&nbsp;
-    <a href="#building-from-source">Build</a> &nbsp;·&nbsp;
-    <a href="#license">License</a>
-  </p>
+<a href="https://github.com/Koustubh12345/TenSei-Upscale-image/releases/latest"><img src="https://img.shields.io/badge/Download-Latest%20APK-111111?style=for-the-badge&logo=android&logoColor=white" alt="Download latest APK"></a>
+<a href="#support"><img src="https://img.shields.io/badge/Support-Google%20Pay-F4471D?style=for-the-badge&logo=googlepay&logoColor=white" alt="Support with Google Pay"></a>
+
+<img src="https://img.shields.io/github/v/release/Koustubh12345/TenSei-Upscale-image?style=flat-square&color=F4471D" alt="Latest release">
+<img src="https://img.shields.io/github/downloads/Koustubh12345/TenSei-Upscale-image/total?style=flat-square&color=111111" alt="Downloads">
+<img src="https://img.shields.io/github/stars/Koustubh12345/TenSei-Upscale-image?style=flat-square&color=111111" alt="Stars">
+<img src="https://img.shields.io/badge/Android-7.0%2B-3DDC84?style=flat-square" alt="Android 7.0 and above">
+
+[Features](#features) · [Download](#download) · [How it works](#how-it-works) · [Build](#building-from-source) · [Support](#support)
+
 </div>
+
+---
 
 ## Overview
 
@@ -28,29 +27,55 @@ TenSei Upscale is a native Android application that increases image resolution a
 
 The interface is built around a single workflow: choose a photo, tap **Enhance**, compare the result, and save or share it.
 
+<div align="center">
+  <img src="Images/demo.svg" alt="Animated before and after comparison" width="520"><br>
+  <sub>Real TenSeiNet 2x output on a public domain portrait</sub>
+</div>
+
 ## Features
 
-| Feature | Description |
-| --- | --- |
-| **TenSeiNet upscaling** | A purpose-built compact model for 2x enhancement, with up to 4x output for small images. |
-| **Automatic size and colour** | Output dimensions, exposure, contrast, white balance and colour are adjusted for each image. |
-| **Fully on-device** | Photos are processed locally and are not uploaded to a server. |
-| **Before / After comparison** | Drag the divider to compare the original and enhanced image in the same view. |
-| **Zoom inspection** | Pinch or double-tap to inspect fine detail at high magnification. |
-| **Progress and cancellation** | Enhancement progress, estimated time remaining and cancellation are shown during processing. |
-| **History** | Recent results are stored in the app for quick access, download or deletion. |
-| **Flexible saving** | Save to the gallery automatically or manually, in Auto, JPG or PNG format. |
-| **Share and full view** | Open the enhanced image at full size or share it directly from the result screen. |
-| **In-app updates** | Check for the latest GitHub release and download updates from inside the app. |
-| **Haptic feedback** | Optional vibration on tap, configurable in Settings. |
+<table>
+<tr>
+<td width="50%" valign="top">
 
-## How It Works
+### Enhance
+TenSeiNet upscaling<br>
+Up to 4x for small pictures<br>
+Automatic output size<br>
+Fully offline processing
 
-1. Select a JPG, PNG or WebP image from the gallery.
-2. TenSei Upscale analyses the image and chooses the output size and colour correction automatically.
-3. TenSeiNet performs the upscaling on the device through ONNX Runtime.
-4. Compare the original and enhanced versions with the slider and zoom controls.
-5. Save the result to the gallery or share it with another app.
+</td>
+<td width="50%" valign="top">
+
+### Color
+Automatic exposure<br>
+Contrast and white balance<br>
+Natural vibrance<br>
+No sliders to adjust
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### Compare
+Before and after slider<br>
+Pinch and double-tap zoom<br>
+Full screen view<br>
+Live progress with cancel
+
+</td>
+<td valign="top">
+
+### Keep
+Save as JPG or PNG<br>
+Optional auto-save<br>
+Share and history<br>
+In-app updates
+
+</td>
+</tr>
+</table>
 
 ## Download
 
@@ -70,6 +95,14 @@ Android may ask for permission to install apps from your browser or file manager
 - No account or internet connection required for image enhancement
 
 Internet access is used only when checking for and downloading application updates.
+
+## How It Works
+
+1. Select a JPG, PNG or WebP image from the gallery.
+2. TenSei Upscale analyses the image and chooses the output size and colour correction automatically.
+3. TenSeiNet performs the upscaling on the device through ONNX Runtime.
+4. Compare the original and enhanced versions with the slider and zoom controls.
+5. Save the result to the gallery or share it with another app.
 
 ## Technology
 
@@ -127,6 +160,27 @@ Keep `keystore.properties` and signing keys private. Never commit them to a publ
 ## TenSeiNet
 
 TenSeiNet is a compact 2x upscaling network of approximately 60,000 parameters, trained from scratch for this project. The Android application loads the exported model from `app/src/main/assets/tenseinet_x2.onnx`. Training code and additional model details are available in the [`training`](training) directory.
+
+## Support
+
+If TenSei Upscale is useful to you, you can support its development through UPI.
+
+<div align="center">
+
+<a href="https://koustubh12345.github.io/TenSei-Upscale-image/pay.html"><img src="https://img.shields.io/badge/Pay%20with-Google%20Pay-4285F4?style=for-the-badge&logo=googlepay&logoColor=white" alt="Pay with Google Pay" height="44"></a>
+
+<br><br>
+
+<img src="Images/upi-qr.png" alt="UPI QR code" width="220"><br>
+<sub>Scan with Google Pay or any UPI app</sub>
+
+</div>
+
+```text
+koustubhgaikwad7-1@okaxis
+```
+
+Starring the repository also helps.
 
 ## Community
 
