@@ -178,6 +178,10 @@ koustubhgaikwad7-1@okaxis
 
 Starring the repository also helps.
 
+## Credit
+
+[Aditya Y'wr // ;)](https://github.com/Mr9knight) - Thanks For Ui/Ux Design
+
 ## Community
 
 - Telegram: [@getthefckoutofheree](https://t.me/getthefckoutofheree)
