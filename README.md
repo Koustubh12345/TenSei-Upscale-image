@@ -29,7 +29,7 @@ The interface is built around a single workflow: choose a photo, tap **Enhance**
 
 <div align="center">
   <img src="Images/demo.svg" alt="Animated before and after comparison" width="520"><br>
-  <sub>Real TenSeiNet 2x output on a public domain portrait</sub>
+  <sub>Real TenSeiNet 2x output</sub>
 </div>
 
 ## Features
